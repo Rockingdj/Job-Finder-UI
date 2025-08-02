@@ -1,0 +1,126 @@
+body, html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(120deg, #667eea 0%, #764ba2 100%);
+  background-size: 200% 200%;
+  animation: gradientMove 6s ease-in-out infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.auth-form {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(102,126,234,0.18);
+  padding: 2.5rem 2rem 2rem 2rem;
+  min-width: 320px;
+  max-width: 90vw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  animation: fadeIn 0.8s cubic-bezier(.39,.575,.56,1.000) both;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(40px) scale(0.98); }
+  100% { opacity: 1; transform: none; }
+}
+
+.auth-form h2 {
+  margin: 0 0 0.5rem 0;
+  color: #4f3ca7;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.auth-form input {
+  padding: 0.8rem 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.auth-form input:focus {
+  border: 1.5px solid #764ba2;
+}
+
+.auth-form button {
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.9rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(102,126,234,0.10);
+  transition: background 0.2s, transform 0.1s;
+}
+
+.auth-form button:hover {
+  background: linear-gradient(90deg, #764ba2 0%, #667eea 100%);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.auth-link {
+  color: #764ba2;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-left: 4px;
+  font-weight: 500;
+}
+
+.auth-link:hover {
+  color: #4f3ca7;
+}
+
+.auth-error {
+  color: #fff;
+  background: #e74c3c;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-size: 0.98rem;
+  margin-bottom: -0.5rem;
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-8px); }
+  40%, 60% { transform: translateX(8px); }
+}
+
+.auth-success {
+  color: #fff;
+  background: #27ae60;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-size: 0.98rem;
+  margin-bottom: -0.5rem;
+  animation: fadeIn 0.5s;
+}
+
+@media (max-width: 500px) {
+  .auth-form {
+    min-width: 90vw;
+    padding: 1.5rem 0.5rem 1.5rem 0.5rem;
+  }
+}

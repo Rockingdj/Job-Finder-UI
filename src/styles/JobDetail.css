@@ -1,0 +1,231 @@
+.job-detail-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(44, 62, 80, 0.25);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInOverlay 0.4s;
+}
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.job-detail-modal {
+  background: linear-gradient(120deg, #fff 60%, #f5f7fa 100%);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(102,126,234,0.18);
+  padding: 2.5rem 2rem 2rem 2rem;
+  min-width: 340px;
+  max-width: 98vw;
+  width: 480px;
+  position: relative;
+  animation: modalPopIn 0.5s cubic-bezier(.39,.575,.56,1.000);
+  overflow: hidden;
+}
+
+@keyframes modalPopIn {
+  0% { opacity: 0; transform: scale(0.92) translateY(60px); }
+  100% { opacity: 1; transform: none; }
+}
+
+.detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.company-section {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.company-logo img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #f5f7fa;
+  box-shadow: 0 2px 8px rgba(102,126,234,0.08);
+}
+
+.company-info {
+  flex: 1;
+}
+
+.job-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0 0 0.2rem 0;
+  color: #232946;
+}
+
+.company-name, .job-location {
+  font-size: 1rem;
+  color: #764ba2;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.remote-indicator {
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border-radius: 6px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.95rem;
+  margin-left: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.favorite-btn, .share-btn, .close-btn {
+  background: none;
+  border: none;
+  color: #764ba2;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.1s;
+  padding: 0.4rem;
+  border-radius: 6px;
+}
+.favorite-btn.favorited {
+  color: #ffcc33;
+  transform: scale(1.2) rotate(-10deg);
+}
+.favorite-btn:hover, .share-btn:hover, .close-btn:hover {
+  color: #667eea;
+  background: #f5f7fa;
+  transform: scale(1.12);
+}
+
+.detail-content {
+  margin-bottom: 1.2rem;
+}
+
+.job-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  margin-bottom: 1.1rem;
+}
+
+.highlight-item {
+  background: #f5f7fa;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1rem;
+  color: #232946;
+  min-width: 120px;
+}
+
+.label {
+  font-size: 0.95rem;
+  color: #764ba2;
+  font-weight: 600;
+}
+
+.value {
+  font-size: 1.05rem;
+  color: #232946;
+  font-weight: 500;
+}
+
+.job-description, .job-skills, .job-benefits {
+  margin-bottom: 1.1rem;
+}
+
+.skills-grid, .benefits-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-tag, .benefit-item {
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border-radius: 6px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  box-shadow: 0 1px 4px rgba(102,126,234,0.08);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.detail-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.2rem;
+}
+
+.apply-btn {
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.9rem 2.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(102,126,234,0.10);
+  transition: background 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  position: relative;
+  overflow: hidden;
+}
+.apply-btn:hover {
+  background: linear-gradient(90deg, #764ba2 0%, #667eea 100%);
+  transform: translateY(-2px) scale(1.04);
+}
+.apply-btn.applying {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.spinner {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #764ba2;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  animation: spin 0.8s linear infinite;
+  margin-right: 0.7rem;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 700px) {
+  .job-detail-modal {
+    min-width: 90vw;
+    width: 98vw;
+    padding: 1.2rem 0.5rem 1rem 0.5rem;
+  }
+  .detail-header {
+    gap: 0.7rem;
+  }
+}
